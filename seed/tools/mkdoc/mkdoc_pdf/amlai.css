@@ -1,0 +1,111 @@
+/* ===== Amlai — фирменный макет справки (спокойный «каталожный» стиль); имя ассистента берётся из .wordmark ===== */
+@font-face { font-family: "Text"; src: url("fonts/PTSerif-Regular.ttf");    font-weight: 400; font-style: normal; }
+@font-face { font-family: "Text"; src: url("fonts/PTSerif-Italic.ttf");     font-weight: 400; font-style: italic; }
+@font-face { font-family: "Text"; src: url("fonts/PTSerif-Bold.ttf");       font-weight: 700; font-style: normal; }
+@font-face { font-family: "Text"; src: url("fonts/PTSerif-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Display"; src: url("fonts/Cormorant-Medium.ttf");         font-weight: 500; font-style: normal; }
+@font-face { font-family: "Display"; src: url("fonts/Cormorant-SemiBold.ttf");       font-weight: 600; font-style: normal; }
+@font-face { font-family: "Display"; src: url("fonts/Cormorant-MediumItalic.ttf");   font-weight: 500; font-style: italic; }
+@font-face { font-family: "Display"; src: url("fonts/Cormorant-SemiBoldItalic.ttf"); font-weight: 600; font-style: italic; }
+
+:root {
+  --ink: #1E1B18; --text: #2B2723; --muted: #6E675C;
+  --gold: #A27C2E; --gold-dark: #7B5D1B; --hair: #D9D2C3; --mat: #F7F3EA;
+}
+
+@page {
+  size: A4;
+  margin: 32mm 22mm 24mm 24mm;
+  @top-left   { content: string(wordmark); font: 600 13pt/1 "Display"; letter-spacing: .32em; color: var(--gold-dark);
+                border-bottom: 0.5pt solid var(--hair); padding-bottom: 3mm; vertical-align: bottom; }
+  @top-center { content: ""; border-bottom: 0.5pt solid var(--hair); padding-bottom: 3mm; }
+  @top-right  { content: string(doctitle); font: italic 500 13.5pt/1 "Display"; color: var(--muted);
+                border-bottom: 0.5pt solid var(--hair); padding-bottom: 3mm; vertical-align: bottom; }
+  @bottom-center { content: "— " counter(page) " —"; font: italic 500 15pt/1 "Display"; color: var(--gold-dark); }
+}
+@page :first {
+  margin-top: 22mm;
+  @top-left { content: none; border: none; }
+  @top-center { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-center { content: none; }
+}
+
+body { font-family: "Text", serif; font-size: 14pt; line-height: 1.5; color: var(--text); hyphens: manual; hyphenate-character: "-"; hyphenate-limit-chars: 7 3 3; }
+p { hyphens: auto; }
+main { orphans: 3; widows: 3; }
+
+/* --- титульный блок --- */
+header.cover { margin: 0 0 5mm 0; text-align: left; }
+.wordmark { font: 600 17pt/1 "Display"; letter-spacing: .5em; color: var(--gold-dark); padding-bottom: 4mm; border-bottom: 0.5pt solid var(--hair); margin-bottom: 15mm;
+  string-set: wordmark content();
+}
+.eyebrow { font: 600 12pt/1 "Display"; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6mm; }
+h1.doctitle { font: 600 40pt/1.05 "Display"; color: var(--ink); margin: 0 0 6mm 0; string-set: doctitle content(); hyphens: manual; }
+p.subtitle { font: italic 500 18pt/1.3 "Display"; color: var(--muted); margin: 0 0 1mm 0; }
+p.date     { font: 500 14pt/1.3 "Display"; letter-spacing: .08em; color: var(--muted); margin: 0; }
+.orn { height: 0; border-top: 0.75pt solid var(--gold); margin-top: 6mm; position: relative; }
+.orn::after { content: ""; position: absolute; left: 0; top: -3pt; width: 5pt; height: 5pt; background: var(--gold); transform: rotate(45deg); }
+
+/* --- разделы --- */
+h2 { font: 600 25pt/1.15 "Display"; color: var(--ink); margin: 8mm 0 3.5mm 0; padding-bottom: 2.5mm;
+     border-bottom: 0.5pt solid var(--hair); page-break-after: avoid; hyphens: manual; }
+h2 .num { font: italic 500 25pt/1 "Display"; font-variant-numeric: lining-nums; color: var(--gold); margin-right: 3mm; }
+h3 { font: italic 600 19.5pt/1.2 "Display"; color: var(--ink); margin: 6mm 0 2.5mm 0; page-break-after: avoid; hyphens: manual; }
+h4 { font: 600 12.5pt/1.2 "Display"; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dark); margin: 6mm 0 2mm 0; page-break-after: avoid; }
+
+p { margin: 0 0 3.2mm 0; text-align: justify; }
+main > p:first-child, header.cover p.lead { font: italic 500 17.5pt/1.45 "Display"; color: var(--muted); text-align: left; hyphens: manual; margin-bottom: 4mm; }
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: italic; }
+a { color: var(--gold-dark); text-decoration: none; border-bottom: 0.5pt solid var(--gold); }
+
+/* --- списки: золотой ромбик --- */
+ul { list-style: none; margin: 0 0 4mm 0; padding: 0; }
+ul li { position: relative; padding-left: 6.5mm; margin: 0 0 1.6mm 0; text-align: left; break-inside: avoid; }
+ul li::before { content: ""; position: absolute; left: 1mm; top: 0.62em; width: 4pt; height: 4pt; background: var(--gold); transform: rotate(45deg); }
+ol { margin: 0 0 4mm 0; padding-left: 7mm; }
+ol li { margin: 0 0 2mm 0; padding-left: 1mm; }
+ol li::marker { font: italic 600 16pt "Display"; font-variant-numeric: lining-nums; color: var(--gold-dark); }
+ol, ul, blockquote, td, th, figcaption, li { hyphens: manual; }
+
+/* --- врезка (> цитата) --- */
+blockquote { margin: 6mm 0; padding: 5mm 7mm; background: var(--mat); border-left: 2.5pt solid var(--gold); page-break-inside: avoid; }
+blockquote p { margin: 0 0 2mm 0; text-align: left; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* --- таблицы --- */
+table { width: 100%; border-collapse: collapse; margin: 6mm 0 7mm 0; font-size: 13pt; line-height: 1.38; page-break-inside: avoid; }
+thead th { font: 600 12pt/1.2 "Display"; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); text-align: left;
+           padding: 0 3mm 2.5mm 0; border-bottom: 1pt solid var(--ink); }
+tbody td { padding: 3mm 3mm 3mm 0; border-bottom: 0.5pt solid var(--hair); vertical-align: top; text-align: left; hyphens: manual; }
+tbody tr:last-child td { border-bottom: 1pt solid var(--ink); }
+tbody td:first-child { font-weight: 700; color: var(--ink); }
+
+/* --- фото в паспарту: справа от текста, как в каталоге --- */
+figure { float: right; max-width: 62mm; margin: 1mm 0 4mm 9mm; text-align: center; page-break-inside: avoid; }
+figure.wide { float: none; max-width: none; width: auto; margin: 4mm 0 5mm 0; }
+figure img { width: auto !important; height: auto; max-width: 100%; max-height: 54mm; box-sizing: border-box; padding: 3.5mm; background: var(--mat); border: 0.75pt solid #BDB39E; }
+figure.wide img { max-height: 62mm; padding: 4.5mm; }
+figure.full img { width: 100% !important; max-height: 140mm; padding: 4.5mm; object-fit: contain; }  /* {.full}: до полстраницы */
+figcaption { font: italic 500 13.5pt/1.3 "Display"; color: var(--muted); margin-top: 2.5mm; text-align: center; }
+h3 { clear: both; }
+section.level3::after { content: ""; display: block; clear: both; }
+.entry-head { break-inside: avoid; page-break-inside: avoid; }
+.entry-head::after { content: ""; display: block; clear: both; }
+h2 { clear: both; }
+
+hr { border: none; border-top: 0.75pt solid var(--gold); margin: 9mm 0; }
+
+/* --- источники и оговорка --- */
+section#источники ul li { font-size: 12.5pt; line-height: 1.45; margin-bottom: 1.4mm; }
+section#источники h2 { font-size: 20pt; }
+p.disclaimer { font: italic 12.5pt/1.5 "Text"; color: var(--muted); border-top: 0.5pt solid var(--hair); padding-top: 4mm; margin-top: 7mm; text-align: left; page-break-before: avoid; }
+
+/* --- обложка отдельной страницей (длинные документы: 3+ раздела) --- */
+header.cover.full { break-after: page; page-break-after: always; margin: 0; }
+header.cover.full .wordmark { margin-bottom: 52mm; }
+header.cover.full h1.doctitle { font-size: 44pt; margin-bottom: 8mm; }
+header.cover.full p.subtitle { font-size: 20pt; }
+header.cover.full .orn { margin: 9mm 0 9mm 0; }
+header.cover.full p.lead { max-width: 135mm; }

@@ -1,0 +1,22 @@
+{
+  "mode": "local_external",
+  "api_url": "http://hindsight-{{bot_slug}}:8888",
+  "bank_id": "{{bank}}",
+  "recall_types": "observation,world,experience",
+  "recall_budget": "mid",
+  "recall_max_tokens": 4096,
+  "memory_mode": "hybrid",
+  "auto_recall": true,
+  "auto_retain": true,
+  "retain_async": true,
+  "retain_every_n_turns": 1,
+  "retain_context": "переписка пользователя ({{user_address}}) с ассистентом {{bot_name}} ({{role}}) в Telegram",
+  "retain_user_prefix": "{{user_address}}",
+  "retain_assistant_prefix": "{{bot_name}}",
+  "retain_tags": "source:live,channel:telegram",
+  "recall_sync": true,
+  "recall_indicator": false,
+  "retain_indicator": false,
+  "bank_retain_mission": "Запоминай факты о пользователе и его делах: люди и организации (кто кем кому приходится, роли), проекты и их статус, решения и их причины, договорённости, даты и сроки, цифры с датой и источником, предпочтения и реакции (что откликнулось, что отверг), что сработало и что нет, открытые вопросы; по роли «{{role}}» — особенно всё, что относится к этой области. Различай: подтверждено документом / сказал сам / предположение. Игнорируй служебный вывод инструментов, HTML, логи, ключи и токены.",
+  "bank_mission": "Ты — долговременная память {{bot_name}}: {{role}} и личный ассистент пользователя ({{user_address}}). Отвечай точно, на языке пользователя, с датами и источниками; различай подтверждённое и предположения; если факта нет — скажи, что не знаешь."
+}

@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "status_every_min": 5,
+  "warn_min": 15,
+  "stop_min": 30,
+  "cron_stop_min": 60,
+  "task_usd": 3.0,
+  "daily_usd": 10.0,
+  "daily_block_bg": false,
+  "label": "Ассистент"
+}

@@ -1,8 +1,12 @@
-# Патчи к Hermes Agent 0.21.5 (tag v2026.9.24). Порядок важен. Каждый патч: маркер идемпотентности,
-# abort, если якорь не найден, py_compile с автооткатом. При переходе на новую версию Hermes —
-# проверить, нужен ли ещё каждый патч (часть может оказаться исправленной в апстриме).
+# Патчи к Hermes Agent 0.21.5 (tag v2026.9.24) — набор фермы Paspartu 3.0 / Vasari. Порядок важен.
+# Каждый патч: маркер идемпотентности, abort, если якорь не найден, py_compile с автооткатом.
 stream_empty_sentinel.py
 doc_limit_ru.py
 rich_v7_carousel.py
 rich_v9_send_cli.py
 skill_desc_autoquote_v2.py
+welcome_on_start.py
+# Сторож фоновых задач (из бота Vasari Plus): сначала точка вызова на каждом сообщении (слово «стоп»),
+# потом сам сторож. Маршрутизация между моделями в route.json выключена — модель одна, OpenAI.
+bg/patch_route.py
+bg/patch_bg.py

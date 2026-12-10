@@ -1,0 +1,2 @@
+PT Serif (c) ParaType; Cormorant Garamond (c) Christian Thalmann / Catharsis Fonts.
+Оба шрифта распространяются по SIL Open Font License 1.1 (https://openfontlicense.org). Cormorant — статические инстансы вариативного шрифта (wght 500/600).

@@ -1,15 +1,95 @@
+# hermes-assistant 2.0: бот + память Hindsight + (по желанию) браузер Camofox.
+# Значения ${…} берутся из .env рядом (его пишет ./install.sh). Порты наружу не открываются,
+# кроме noVNC браузера — только на 127.0.0.1 хоста, для разового входа на сайты.
 services:
   assistant:
     build: .
-    image: hermes-assistant:1.0
+    image: hermes-assistant:2.0
     container_name: hermes-assistant
     env_file: .env
     restart: unless-stopped
     stop_grace_period: 60s
+    depends_on: [hindsight]
     volumes:
-      - ./data/hermes:/root/.hermes              # конфиг, SOUL, память, сессии, навыки
-      - ./data/workspace:/root/hermes-workspace  # файлы, которые делает ассистент
-    mem_limit: 2g
+      - ./data/hermes:/root/.hermes              # конфиг, личность, сессии, навыки
+      - ./data/workspace:/root/hermes-workspace  # файлы ассистента, knowledge/, projects/
+    mem_limit: 3g
     logging:
       driver: json-file
       options: {max-size: "10m", max-file: "3"}
+
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight:0.10.2-slim
+    container_name: hermes-assistant-hindsight
+    restart: unless-stopped
+    shm_size: "1g"
+    environment:
+      HINDSIGHT_API_LLM_PROVIDER: openai
+      HINDSIGHT_API_LLM_API_KEY: ${OPENAI_API_KEY}
+      HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_LLM_MODEL:-gpt-6-luna}
+      HINDSIGHT_API_REFLECT_LLM_MODEL: ${HINDSIGHT_LLM_MODEL:-gpt-6-luna}
+      HINDSIGHT_API_LLM_OUTPUT_LANGUAGE: ${HINDSIGHT_LANGUAGE:-russian}
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ${OPENAI_API_KEY}
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: text-embedding-3-large
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: "1024"
+      HINDSIGHT_API_RERANKER_PROVIDER: rrf
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: ${HINDSIGHT_TEXT_LANGUAGE:-russian}
+      HINDSIGHT_API_HOST: 0.0.0.0
+      HINDSIGHT_API_PORT: "8888"
+      HINDSIGHT_ENABLE_CP: "false"
+      HINDSIGHT_API_LOG_LEVEL: info
+      HINDSIGHT_API_WORKER_ID: hindsight-assistant
+    volumes:
+      - hindsight-pg0:/home/hindsight/.pg0          # банк памяти (встроенный Postgres, UID 1000 — поэтому том, а не папка)
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=5).status==200 else 1)\""]
+      interval: 30s
+      timeout: 10s
+      start_period: 180s
+      retries: 5
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  # Браузер для сайтов за Cloudflare и сайтов со входом. Включается профилем: COMPOSE_PROFILES=browser в .env.
+  camofox:
+    profiles: [browser]
+    build:
+      context: https://github.com/jo-inc/camofox-browser.git#v1.18.1
+      args:
+        TARGETARCH: ${CAMOFOX_ARCH:-amd64}
+    image: camofox-browser:1.18.1
+    container_name: hermes-assistant-camofox
+    restart: unless-stopped
+    environment:
+      CAMOFOX_ACCESS_KEY: ${CAMOFOX_API_KEY:-}
+      CAMOFOX_CRASH_REPORT_ENABLED: "false"
+      MAX_OLD_SPACE_SIZE: "512"
+      CAMOFOX_PROFILE_DIR: /data/profiles
+      CAMOFOX_COOKIES_DIR: /data/cookies
+      ENABLE_VNC: "1"
+      VNC_PASSWORD: ${CAMOFOX_VNC_PASSWORD:-}
+      VNC_BIND: 0.0.0.0
+      NOVNC_PORT: "6080"
+    volumes:
+      - ./data/camofox:/data                       # профиль браузера: входы на сайты переживают перезапуск
+    ports:
+      - "127.0.0.1:6080:6080"                      # noVNC для разового входа — только с этой машины / через ssh -L
+    shm_size: 1g
+    mem_limit: 1536m
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:9377/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  hindsight-pg0:
