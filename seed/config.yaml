@@ -1,0 +1,87 @@
+# Стартовый конфиг hermes-assistant. Только то, что отличается от дефолтов Hermes 0.21.5:
+# при первом запуске entrypoint поднимает его до полной схемы (migrate_config).
+# Живой конфиг после установки: data/hermes/config.yaml — Hermes перечитывает его на каждом сообщении.
+
+model:
+  default: gpt-6-luna            # основная модель; менять: голосом/текстом в чате или `switch-model set <id>`
+  provider: openai-api           # OpenAI API по ключу OPENAI_API_KEY (Responses API)
+  base_url: https://api.openai.com/v1
+
+# Если основная модель недоступна (ошибка/перегрузка) — тот же ключ, модель постарше.
+fallback_providers:
+- provider: openai-api
+  model: gpt-6-sol
+  base_url: https://api.openai.com/v1
+
+agent:
+  reasoning_effort: medium       # none | low | medium | high | xhigh | max
+  reasoning_overrides: {}
+  image_input_mode: native       # модели GPT-6 видят присланные фото сами
+  max_turns: 90
+  gateway_timeout: 1800
+
+terminal:
+  backend: local
+  cwd: /root/hermes-workspace
+  timeout: 180
+
+web:
+  extract_backend: direct        # чтение страниц без платных сервисов (плагин web_direct)
+
+memory:
+  memory_enabled: true           # встроенная память Hermes: MEMORY.md / USER.md в data/hermes/memories
+  user_profile_enabled: true
+
+plugins:
+  enabled:
+  - web_direct
+
+# Вспомогательные задачи (заголовки, сжатие истории, разбор картинок, одобрение команд) — на той же
+# дешёвой модели, чтобы не зависеть от других ключей.
+auxiliary:
+  vision:      {provider: openai-api, model: gpt-6-luna, base_url: https://api.openai.com/v1}
+  web_extract: {provider: openai-api, model: gpt-6-luna, base_url: https://api.openai.com/v1}
+  compression: {provider: openai-api, model: gpt-6-luna, base_url: https://api.openai.com/v1}
+  title_generation: {provider: openai-api, model: gpt-6-luna, base_url: https://api.openai.com/v1}
+  approval:    {provider: openai-api, model: gpt-6-luna, base_url: https://api.openai.com/v1}
+  background_review:
+    enabled: false               # авто-правка навыков в фоне выключена: навыки меняет владелец
+
+# Голосовые сообщения → текст через OpenAI (тот же ключ). language: "" = автоопределение.
+stt:
+  enabled: true
+  provider: openai
+  language: ru
+  openai:
+    model: gpt-4o-mini-transcribe
+    language: ru
+
+# Ответ голосом (по команде /voice) — тоже OpenAI.
+tts:
+  provider: openai
+  openai:
+    model: gpt-4o-mini-tts
+    voice: alloy
+
+display:
+  language: ru
+  busy_input_mode: steer         # сообщение во время работы дополняет текущую задачу, а не обрывает её
+  show_cost: false
+
+telegram:
+  require_mention: true          # в группах отвечает только на @упоминание / ответ на своё сообщение
+  extra:
+    rich_messages: true
+    rich_drafts: true
+
+gateway:
+  streaming:
+    enabled: true
+
+context_file_max_chars: 60000
+
+timezone: Europe/Kyiv            # перезаписывается переменной TZ из .env
+
+tools:
+  tool_search:
+    enabled: 'off'

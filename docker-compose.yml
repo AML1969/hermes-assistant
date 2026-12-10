@@ -1,0 +1,15 @@
+services:
+  assistant:
+    build: .
+    image: hermes-assistant:1.0
+    container_name: hermes-assistant
+    env_file: .env
+    restart: unless-stopped
+    stop_grace_period: 60s
+    volumes:
+      - ./data/hermes:/root/.hermes              # конфиг, SOUL, память, сессии, навыки
+      - ./data/workspace:/root/hermes-workspace  # файлы, которые делает ассистент
+    mem_limit: 2g
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

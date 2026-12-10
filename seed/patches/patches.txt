@@ -1,0 +1,8 @@
+# Патчи к Hermes Agent 0.21.5 (tag v2026.9.24). Порядок важен. Каждый патч: маркер идемпотентности,
+# abort, если якорь не найден, py_compile с автооткатом. При переходе на новую версию Hermes —
+# проверить, нужен ли ещё каждый патч (часть может оказаться исправленной в апстриме).
+stream_empty_sentinel.py
+doc_limit_ru.py
+rich_v7_carousel.py
+rich_v9_send_cli.py
+skill_desc_autoquote_v2.py
