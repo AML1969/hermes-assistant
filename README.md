@@ -40,6 +40,20 @@ cd hermes-assistant
 
 Без скрипта: `cp .env.example .env`, заполнить, `docker compose up -d --build`.
 
+### Windows
+
+Работает через WSL2 и Docker Desktop:
+
+1. Установить WSL с Ubuntu: в PowerShell от администратора `wsl --install`, перезагрузиться.
+2. Установить [Docker Desktop](https://www.docker.com/products/docker-desktop/) и в настройках включить
+   *Settings → Resources → WSL integration → Ubuntu*.
+3. Открыть терминал **Ubuntu** (не PowerShell) и выполнить те же три команды установки.
+   Клонировать именно внутри Ubuntu (в `~`), а не в папку Windows: так скрипты не получат
+   виндовые переводы строк и диск будет быстрее.
+
+Бот работает, пока включён компьютер и запущен Docker Desktop. Чтобы он был на связи круглые сутки,
+лучше поставить его на недорогой Linux-сервер (VPS).
+
 ## Управление
 
 ```bash

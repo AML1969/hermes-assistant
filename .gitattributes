@@ -1,0 +1,5 @@
+# Скрипты и сид всегда с переводами строк LF — иначе на Windows (git с autocrlf) bash и Python в контейнере ломаются
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
